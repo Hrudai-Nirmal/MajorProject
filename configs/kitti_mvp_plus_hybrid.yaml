@@ -1,0 +1,39 @@
+﻿seed: 42
+output_dir: outputs/mvp_plus_hybrid
+model:
+  name: hybrid_cnn_transformer
+  num_classes: 3
+  grid_size: 16
+  backbone_channels: 256
+  transformer_heads: 8
+  transformer_layers: 2
+  refinement_sigma: 0.12
+data:
+  dataset: kitti
+  root: data/KITTI
+  img_size: 512
+  batch_size: 8
+  num_workers: 2
+  train_split: 0.85
+  max_train_samples: 3000
+  max_val_samples: 600
+  use_weighted_sampler: true
+  sampler_boost: 1.8
+loss:
+  class_weights: auto
+  obj_focal_gamma: 1.5
+  cls_focal_gamma: 1.5
+optim:
+  lr: 0.0004
+  weight_decay: 0.0001
+train:
+  epochs: 6
+  device: cuda
+  log_every: 20
+infer:
+  conf_thresh: 0.25
+  nms_iou: 0.5
+classes:
+  - Car
+  - Pedestrian
+  - Cyclist
